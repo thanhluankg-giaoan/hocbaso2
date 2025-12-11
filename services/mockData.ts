@@ -1,0 +1,393 @@
+import { Student, CommentTemplate, NLPCTemplate } from '../types';
+
+export const mockStudents: Student[] = [
+  {
+    id: "S1",
+    studentCode: "HS001",
+    name: "Nguyễn Văn An",
+    className: "4A",
+    subjects: {
+      "Toán": { score: 9 },
+      "Tiếng Việt": { score: 8 }
+    },
+    subjectComments: {},
+    nlpcLevels: {
+        nlChung: 'Tốt',
+        nlDacThu: 'Tốt',
+        phamChat: 'Tốt',
+        hbs: 'Tốt'
+    }
+  },
+  {
+    id: "S2",
+    studentCode: "HS002",
+    name: "Trần Thị Bình",
+    className: "4A",
+    subjects: {
+      "Toán": { score: 7 },
+      "Tiếng Việt": { score: 7 }
+    },
+    subjectComments: {},
+    nlpcLevels: {
+        nlChung: 'Đạt',
+        nlDacThu: 'Đạt',
+        phamChat: 'Đạt',
+        hbs: 'Đạt'
+    }
+  }
+];
+
+export const FULL_TEMPLATES_DB: CommentTemplate[] = [
+    {
+        gradeLevel: 1,
+        subject: "Toán",
+        range: "9-10",
+        templates: ["Hoàn thành xuất sắc nhiệm vụ học tập.", "Thực hiện tốt các phép tính và giải toán."]
+    },
+    {
+        gradeLevel: 2,
+        subject: "Toán",
+        range: "9-10",
+        templates: ["Nắm vững kiến thức, kĩ năng.", "Tính toán nhanh, chính xác."]
+    },
+    {
+        gradeLevel: 3,
+        subject: "Toán",
+        range: "9-10",
+        templates: ["Hoàn thành xuất sắc nội dung môn học.", "Vận dụng tốt kiến thức vào thực hành."]
+    },
+    {
+        gradeLevel: 5,
+        subject: "Toán",
+        range: "9-10",
+        templates: ["Hoàn thành xuất sắc môn Toán.", "Kỹ năng tính toán thành thạo, giải toán tốt."]
+    },
+
+    // --- KHỐI 4: TOÁN (KẾT NỐI TRI THỨC) ---
+    {
+        gradeLevel: 4,
+        subject: "Toán",
+        range: "9-10",
+        templates: [
+            "Hoàn thành xuất sắc các nội dung môn Toán, tư duy logic rất tốt.",
+            "Nắm vững cấu tạo số tự nhiên lớp triệu và thực hiện phép tính thành thạo.",
+            "Thực hiện tính toán cộng, trừ, nhân, chia số tự nhiên chính xác và nhanh chóng.",
+            "Vận dụng tốt tính chất giao hoán, kết hợp để tính nhanh, tính thuận tiện.",
+            "Giải thành thạo bài toán tìm số trung bình cộng và bài toán tìm hai số khi biết tổng và hiệu.",
+            "Nhận biết và vẽ chính xác hai đường thẳng vuông góc, hai đường thẳng song song.",
+            "Sử dụng thành thạo thước đo góc để xác định số đo góc nhọn, góc tù, góc bẹt.",
+            "Đổi và so sánh thành thạo các đơn vị đo khối lượng (yến, tạ, tấn) và thời gian (giây, thế kỉ).",
+            "Đọc và phân tích số liệu trên biểu đồ cột rất tốt, tư duy thống kê nhạy bén.",
+            "Nắm chắc khái niệm phân số, tính chất cơ bản của phân số và rút gọn phân số nhanh.",
+            "Thực hiện xuất sắc các phép tính cộng, trừ, nhân, chia phân số.",
+            "Giải quyết tốt các bài toán có lời văn liên quan đến phân số và tìm phân số của một số.",
+            "Có khả năng tư duy hình học tốt, tính chu vi và diện tích hình bình hành, hình thoi chính xác.",
+            "Biết vận dụng kiến thức toán học để giải quyết các vấn đề thực tiễn linh hoạt.",
+            "Trình bày bài giải sạch đẹp, khoa học, lập luận chặt chẽ.",
+            "Luôn chủ động, tích cực trong giờ học, tìm ra nhiều cách giải hay.",
+            "Thực hiện tốt phép chia cho số có hai chữ số, thương ước lượng chính xác.",
+            "Hiểu sâu về hàng và lớp, đọc viết số có nhiều chữ số chính xác tuyệt đối.",
+            "Vận dụng tốt các quy tắc tính giá trị biểu thức chứa chữ và biểu thức có dấu ngoặc.",
+            "Giải tốt các bài toán tổng hợp liên quan đến diện tích mét vuông, đề-xi-mét vuông.",
+            "Có tư duy sáng tạo khi giải các bài toán nâng cao về dãy số và quy luật.",
+            "Hoàn thành xuất sắc các bài kiểm tra định kì, điểm số luôn đạt tối đa.",
+            "Tính toán cẩn thận, tỉ mỉ, hiếm khi mắc lỗi sai sót nhỏ.",
+            "Nắm vững mối quan hệ giữa các đơn vị đo lường và chuyển đổi linh hoạt.",
+            "Có khả năng tự học và tự tìm tòi kiến thức toán học mở rộng.",
+            "Giải thành thạo dạng toán tìm hai số khi biết hiệu và tỉ số của hai số đó.",
+            "Nhận diện và phân loại hình học (góc, đường thẳng, hình bình hành) rất nhanh.",
+            "Có kỹ năng ước lượng và làm tròn số tốt trong các tình huống thực tế.",
+            "Sử dụng thành thạo ê-ke và thước đo độ trong các bài tập hình học.",
+            "Phân tích đề bài toán có lời văn rất kĩ, xác định đúng dạng toán và phương pháp giải.",
+            "Thực hiện phép nhân với 10, 100, 1000 và các số tròn chục rất nhanh.",
+            "Hiểu rõ bản chất của phép chia hết và phép chia có dư.",
+            "Biết cách so sánh các phân số cùng mẫu và khác mẫu số nhanh chóng.",
+            "Giải tốt bài toán tìm hai số khi biết tổng và tỉ số của hai số đó.",
+            "Có khả năng làm việc nhóm tốt, hỗ trợ bạn bè trong giờ học Toán.",
+            "Yêu thích môn Toán, luôn hào hứng với các bài toán khó.",
+            "Vận dụng tốt kiến thức về biểu đồ để so sánh và xử lý số liệu.",
+            "Có trí nhớ tốt về các công thức toán học và quy tắc tính toán.",
+            "Kỹ năng tính nhẩm và tính nhanh vượt trội so với các bạn trong lớp.",
+            "Xứng đáng là hạt nhân toán học của lớp, đạt thành tích cao trong học tập."
+        ]
+    },
+    {
+        gradeLevel: 4,
+        subject: "Toán",
+        range: "7-8",
+        templates: [
+            "Hoàn thành tốt nội dung môn Toán, nắm vững kiến thức cơ bản.",
+            "Đọc, viết và so sánh được các số trong phạm vi lớp triệu.",
+            "Thực hiện các phép tính cộng, trừ, nhân, chia số tự nhiên tương đối thành thạo.",
+            "Biết cách giải bài toán tìm số trung bình cộng và tìm hai số khi biết tổng hiệu.",
+            "Nhận biết được góc vuông, góc nhọn, góc tù và hai đường thẳng song song, vuông góc.",
+            "Biết đổi các đơn vị đo khối lượng như yến, tạ, tấn và đơn vị thời gian.",
+            "Đọc được thông tin trên biểu đồ cột và trả lời đúng các câu hỏi liên quan.",
+            "Nắm được khái niệm phân số, biết đọc, viết và rút gọn phân số.",
+            "Thực hiện được phép cộng và trừ phân số, biết quy đồng mẫu số.",
+            "Biết tính diện tích hình bình hành và hình thoi theo công thức.",
+            "Giải được các bài toán có lời văn dạng cơ bản, trình bày bài khá sạch sẽ.",
+            "Có ý thức học tập tốt, chú ý nghe giảng và làm bài tập đầy đủ.",
+            "Thực hiện phép chia cho số có hai chữ số đôi khi còn chậm nhưng kết quả đúng.",
+            "Biết vận dụng tính chất giao hoán, kết hợp để tính giá trị biểu thức.",
+            "Hiểu và thực hiện đúng quy tắc tính giá trị biểu thức có chứa ngoặc.",
+            "Biết so sánh phân số và sắp xếp các phân số theo thứ tự.",
+            "Giải được bài toán tìm phân số của một số và tìm hai số khi biết tổng (hiệu) tỉ.",
+            "Có tiến bộ trong việc rèn luyện kĩ năng tính toán và trình bày.",
+            "Nắm được mối quan hệ giữa các đơn vị đo diện tích $m^2, dm^2, cm^2, mm^2$.",
+            "Biết làm tròn số đến hàng trăm nghìn theo quy tắc.",
+            "Thực hiện tốt các bài tập trong sách giáo khoa và vở bài tập.",
+            "Tích cực tham gia phát biểu xây dựng bài trong giờ Toán.",
+            "Biết kiểm tra lại kết quả sau khi làm bài để tránh sai sót.",
+            "Vẽ được đường cao của hình tam giác và hình bình hành bằng ê-ke.",
+            "Thực hiện nhân phân số và chia phân số đúng quy tắc.",
+            "Giải quyết được các bài toán thực tế đơn giản liên quan đến mua bán, đo lường.",
+            "Chữ viết số rõ ràng, trình bày bài giải cân đối, dễ nhìn.",
+            "Nắm được dấu hiệu chia hết cho 2, 5, 9, 3.",
+            "Biết cách đổi hỗn số thành phân số (ở mức độ đơn giản).",
+            "Hoàn thành tốt các bài kiểm tra định kì, đạt điểm khá giỏi.",
+            "Có khả năng làm việc nhóm và thảo luận bài cùng bạn.",
+            "Biết sử dụng thước đo góc để đo số đo của một góc cho trước.",
+            "Giải toán tìm x (thành phần chưa biết) đúng quy tắc.",
+            "Có cố gắng tìm tòi cách giải cho các bài toán khó hơn.",
+            "Hiểu được ý nghĩa của số liệu thống kê trên biểu đồ.",
+            "Thực hiện phép tính với phân số cần chú ý rút gọn kết quả cuối cùng.",
+            "Biết tóm tắt đề bài toán có lời văn trước khi giải.",
+            "Vận dụng được công thức tính chu vi, diện tích hình chữ nhật, hình vuông vào bài toán phức hợp.",
+            "Thái độ học tập nghiêm túc, chuẩn bị bài kĩ trước khi đến lớp.",
+            "Cần rèn luyện thêm về tốc độ tính toán để đạt kết quả cao hơn nữa."
+        ]
+    },
+    {
+        gradeLevel: 4,
+        subject: "Toán",
+        range: "5-6",
+        templates: [
+            "Hoàn thành nội dung môn Toán, nắm được kiến thức chuẩn của chương trình.",
+            "Biết đọc và viết các số đến lớp triệu, phân biệt được các hàng và lớp.",
+            "Thực hiện được phép cộng, trừ các số tự nhiên có nhiều chữ số.",
+            "Biết thực hiện phép nhân, phép chia nhưng tốc độ còn chậm.",
+            "Giải được các bài toán tìm số trung bình cộng ở mức độ đơn giản.",
+            "Nhận biết được các góc và hình hình học cơ bản (vuông, nhọn, tù).",
+            "Biết đổi đơn vị đo khối lượng và thời gian nhưng đôi khi còn nhầm lẫn.",
+            "Đọc được các số liệu đơn giản trên biểu đồ cột.",
+            "Biết đọc, viết phân số; nhận biết được tử số và mẫu số.",
+            "Thực hiện được phép cộng, trừ hai phân số cùng mẫu số.",
+            "Biết công thức tính diện tích hình bình hành, hình thoi nhưng vận dụng chưa linh hoạt.",
+            "Giải được bài toán có lời văn dạng đơn giản, cần đọc kĩ đề hơn.",
+            "Có cố gắng trong học tập, hoàn thành các bài tập thầy cô giao.",
+            "Cần rèn luyện thêm kĩ năng chia cho số có hai chữ số.",
+            "Biết quy đồng mẫu số hai phân số trong trường hợp đơn giản.",
+            "Cần chú ý hơn khi thực hiện thứ tự các phép tính trong biểu thức.",
+            "Chữ viết và trình bày bài giải cần cẩn thận và sạch sẽ hơn.",
+            "Biết so sánh hai phân số nhưng còn lúng túng khi khác mẫu số.",
+            "Cần ôn lại bảng cửu chương để tính toán nhanh hơn.",
+            "Thực hiện phép trừ phân số cần chú ý quy tắc quy đồng.",
+            "Giải toán tìm hai số khi biết tổng và hiệu cần chú ý xác định đúng số lớn, số bé.",
+            "Cần rèn thêm kĩ năng vẽ hình vuông góc và song song bằng ê-ke.",
+            "Biết làm tròn số nhưng đôi khi còn sai sót ở hàng cần làm tròn.",
+            "Cần tích cực phát biểu và mạnh dạn hỏi bài khi chưa hiểu.",
+            "Hoàn thành các bài kiểm tra ở mức độ đạt yêu cầu.",
+            "Cần chú ý đơn vị đo trong các bài toán giải có lời văn.",
+            "Biết tìm thành phần chưa biết trong phép tính cộng, trừ.",
+            "Thực hiện phép nhân với số có hai chữ số cần đặt tính thẳng cột hơn.",
+            "Cần luyện tập thêm về rút gọn phân số để đưa về phân số tối giản.",
+            "Biết xác định thế kỉ của một năm nhưng tính toán năm còn chậm.",
+            "Cần đọc kĩ yêu cầu của đề bài để tránh trả lời sai câu hỏi.",
+            "Kĩ năng ước lượng thương trong phép chia cần được rèn luyện thêm.",
+            "Biết các dấu hiệu chia hết cho 2 và 5, cần nhớ thêm dấu hiệu chia hết cho 3, 9.",
+            "Cần tập trung nghe giảng hơn để nắm bắt kiến thức mới.",
+            "Biết cộng các số đo thời gian, khối lượng cơ bản.",
+            "Giải toán tìm hai số khi biết tổng (hiệu) tỉ cần vẽ sơ đồ tóm tắt.",
+            "Cần cẩn thận hơn trong việc tính toán để hạn chế lỗi sai sót nhỏ.",
+            "Biết sử dụng thước kẻ và bút chì để vẽ hình.",
+            "Cố gắng hoàn thành vở bài tập đầy đủ và đúng hạn.",
+            "Cần mạnh dạn tự tin hơn trong việc giải quyết các bài toán."
+        ]
+    }
+];
+
+export const MOCK_NLPC_TEMPLATES: NLPCTemplate[] = [
+    {
+        category: 'NL_CHUNG',
+        gradeLevel: 1,
+        level: 'Tốt',
+        templates: ["Có ý thức tự phục vụ cao.", "Mạnh dạn, tự tin trong giao tiếp."]
+    },
+    
+    // --- KHỐI 2: HỌC BẠ SỐ (HBS) ---
+    {
+        category: 'HBS',
+        gradeLevel: 2,
+        level: 'Tốt',
+        templates: [
+            "Hoàn thành xuất sắc các nội dung học tập và rèn luyện.",
+            "Nắm vững kiến thức các môn học, kỹ năng thực hành thành thạo.",
+            "Đọc trôi chảy, diễn cảm; chữ viết đẹp, đúng mẫu.",
+            "Tư duy toán học nhanh nhạy, tính toán chính xác.",
+            "Có ý thức tự giác cao trong học tập, luôn hoàn thành tốt bài được giao.",
+            "Tích cực tham gia các hoạt động giáo dục của nhà trường.",
+            "Có năng khiếu nổi bật về môn Mỹ thuật và Âm nhạc.",
+            "Thể hiện sự tiến bộ vượt bậc trong môn Tiếng Việt và Toán.",
+            "Biết vận dụng kiến thức đã học vào thực tế cuộc sống.",
+            "Lễ phép với thầy cô, hòa đồng, thân thiện với bạn bè.",
+            "Có khả năng tự học và tự chủ tốt.",
+            "Giải quyết vấn đề linh hoạt, sáng tạo trong học tập.",
+            "Chữ viết nắn nót, sạch đẹp, trình bày bài khoa học.",
+            "Giao tiếp tự tin, mạch lạc trước đám đông.",
+            "Luôn chuẩn bị bài và đồ dùng học tập chu đáo.",
+            "Có trách nhiệm cao trong các hoạt động nhóm.",
+            "Thực hiện tốt các quy định về an toàn giao thông.",
+            "Biết chia sẻ, giúp đỡ bạn bè cùng tiến bộ.",
+            "Hoàn thành tốt các bài kiểm tra định kì.",
+            "Xứng đáng là con ngoan, trò giỏi, cháu ngoan Bác Hồ.",
+            "Có ý thức giữ gìn vệ sinh chung và bảo vệ của công.",
+            "Vận động dẻo dai, tích cực rèn luyện thân thể.",
+            "Kể chuyện hấp dẫn, lôi cuốn người nghe.",
+            "Sử dụng thành thạo các đồ dùng học tập.",
+            "Biết lắng nghe và tôn trọng ý kiến của người khác.",
+            "Trung thực, thật thà trong học tập và sinh hoạt.",
+            "Có khả năng quan sát và nhận xét tốt.",
+            "Luôn nỗ lực phấn đấu vươn lên trong học tập.",
+            "Là tấm gương sáng cho các bạn trong lớp noi theo.",
+            "Đạt kết quả cao trong mọi hoạt động phong trào."
+        ]
+    },
+    {
+        category: 'HBS',
+        gradeLevel: 2,
+        level: 'Đạt',
+        templates: [
+            "Hoàn thành các nội dung môn học và hoạt động giáo dục.",
+            "Đọc thông, viết thạo, tính toán ở mức độ đạt yêu cầu.",
+            "Có cố gắng trong học tập, hoàn thành bài tập đầy đủ.",
+            "Chữ viết rõ ràng, sạch sẽ, tuy nhiên tốc độ viết cần nhanh hơn.",
+            "Thực hiện được các phép tính cộng, trừ trong phạm vi 100.",
+            "Biết đọc và hiểu nội dung văn bản ngắn.",
+            "Tham gia đầy đủ các hoạt động của lớp và trường.",
+            "Thực hiện đúng nội quy, quy định của nhà trường.",
+            "Lễ phép, biết chào hỏi thầy cô và người lớn.",
+            "Hòa đồng với bạn bè, không gây gổ đánh nhau.",
+            "Có ý thức giữ gìn vệ sinh cá nhân và vệ sinh lớp học.",
+            "Biết chuẩn bị sách vở và đồ dùng học tập khi đến lớp.",
+            "Nghe và nhắc lại được các từ Tiếng Anh đơn giản.",
+            "Biết vẽ hình và tô màu theo yêu cầu.",
+            "Hát thuộc lời bài hát, đúng giai điệu.",
+            "Biết thực hiện các động tác thể dục cơ bản.",
+            "Có tiến bộ trong việc rèn chữ và giữ vở.",
+            "Biết tự phục vụ và tự quản trong các giờ học.",
+            "Biết nhận lỗi và sửa lỗi khi được nhắc nhở.",
+            "Trung thực trong giờ kiểm tra và thi cử.",
+            "Biết giúp đỡ bạn bè khi bạn gặp khó khăn.",
+            "Biết giữ gìn sách vở, không làm rách hay quăn mép.",
+            "Có tham gia phát biểu xây dựng bài (cần tích cực hơn).",
+            "Hoàn thành nhiệm vụ trực nhật khi được phân công.",
+            "Biết lắng nghe thầy cô giảng bài.",
+            "Đạt chuẩn kiến thức kĩ năng các môn học lớp 2.",
+            "Biết làm một số việc nhà đơn giản giúp đỡ bố mẹ.",
+            "Thực hiện tốt 5 điều Bác Hồ dạy.",
+            "Có ý thức bảo vệ môi trường xanh - sạch - đẹp.",
+            "Cần mạnh dạn hơn trong giao tiếp và các hoạt động tập thể."
+        ]
+    },
+    {
+        category: 'HBS',
+        gradeLevel: 2,
+        level: 'CCG',
+        templates: [
+            "Cần rèn luyện thêm kĩ năng đọc trơn và đọc hiểu văn bản.",
+            "Cần tính toán cẩn thận hơn để tránh sai sót đáng tiếc.",
+            "Chữ viết cần nắn nót hơn, chú ý độ cao và khoảng cách các con chữ.",
+            "Cần tập trung chú ý nghe giảng nhiều hơn để hiểu bài.",
+            "Cần mạnh dạn, tự tin hơn khi tham gia các hoạt động cùng bạn."
+        ]
+    },
+
+    // --- KHỐI 3: HỌC BẠ SỐ (HBS) ---
+    {
+        category: 'HBS',
+        gradeLevel: 3,
+        level: 'Tốt',
+        templates: [
+            "Hoàn thành xuất sắc nhiệm vụ học tập và rèn luyện.",
+            "Nắm vững kiến thức kĩ năng các môn học, vận dụng linh hoạt.",
+            "Đọc to, rõ ràng, diễn cảm; chữ viết đẹp, trình bày sạch sẽ.",
+            "Tính toán nhanh, chính xác; giải toán có lời văn tốt.",
+            "Có năng khiếu nổi bật về các môn năng khiếu.",
+            "Tiếp thu bài nhanh, tích cực phát biểu xây dựng bài.",
+            "Có ý thức tự giác học tập cao, hoàn thành tốt bài về nhà.",
+            "Giao tiếp tự tin, mạch lạc; hợp tác nhóm hiệu quả.",
+            "Lễ phép với thầy cô, hòa đồng thân thiện với bạn bè.",
+            "Tham gia tích cực các phong trào của lớp và nhà trường.",
+            "Có khả năng tự học và giải quyết vấn đề tốt.",
+            "Biết chia sẻ, giúp đỡ bạn bè cùng tiến bộ.",
+            "Thực hiện tốt 5 điều Bác Hồ dạy.",
+            "Có ý thức giữ gìn vở sạch chữ đẹp.",
+            "Vận dụng tốt kiến thức Toán học vào thực tiễn.",
+            "Viết văn hay, giàu hình ảnh, cảm xúc.",
+            "Sử dụng thành thạo đồ dùng học tập.",
+            "Có tiến bộ vượt bậc trong môn Tiếng Việt và Toán.",
+            "Năng nổ, nhiệt tình trong các hoạt động tập thể.",
+            "Biết lắng nghe và tôn trọng ý kiến người khác.",
+            "Chăm chỉ, chịu khó tìm tòi học hỏi kiến thức mới.",
+            "Có ý thức bảo vệ của công và giữ gìn vệ sinh chung.",
+            "Luôn gương mẫu đi đầu trong mọi hoạt động.",
+            "Xứng đáng là con ngoan trò giỏi, cháu ngoan Bác Hồ.",
+            "Hoàn thành tốt các bài kiểm tra định kì.",
+            "Có tư duy sáng tạo trong học tập và vui chơi.",
+            "Biết nhận lỗi và sửa lỗi chân thành.",
+            "Kính trọng thầy cô, hiếu thảo với ông bà cha mẹ.",
+            "Thực hiện tốt nội quy quy định của nhà trường.",
+            "Đạt kết quả cao trong rèn luyện năng lực và phẩm chất."
+        ]
+    },
+    {
+        category: 'HBS',
+        gradeLevel: 3,
+        level: 'Đạt',
+        templates: [
+            "Hoàn thành các nội dung môn học và hoạt động giáo dục.",
+            "Nắm được kiến thức cơ bản của các môn học.",
+            "Đọc thông viết thạo, tính toán ở mức độ đạt yêu cầu.",
+            "Có cố gắng trong học tập và rèn luyện.",
+            "Thực hiện đầy đủ các nhiệm vụ học tập được giao.",
+            "Chữ viết rõ ràng, trình bày bài tương đối sạch sẽ.",
+            "Biết thực hiện các phép tính cộng trừ nhân chia cơ bản.",
+            "Đọc to, rõ ràng văn bản; tốc độ đọc vừa phải.",
+            "Tham gia đầy đủ các hoạt động của lớp.",
+            "Hòa đồng với bạn bè, lễ phép với thầy cô.",
+            "Có ý thức chuẩn bị sách vở đồ dùng học tập.",
+            "Thực hiện đúng nội quy của lớp và nhà trường.",
+            "Biết giữ gìn vệ sinh cá nhân và vệ sinh chung.",
+            "Có tiến bộ trong việc rèn chữ viết.",
+            "Hoàn thành bài tập về nhà đầy đủ.",
+            "Biết lắng nghe thầy cô giảng bài.",
+            "Biết hợp tác với bạn trong nhóm đôi.",
+            "Thực hiện được các động tác thể dục cơ bản.",
+            "Biết hát theo giai điệu bài hát.",
+            "Vẽ được các hình đơn giản theo mẫu.",
+            "Biết chăm sóc bản thân và giữ gìn sức khỏe.",
+            "Trung thực trong học tập và sinh hoạt.",
+            "Biết nhận lỗi khi được thầy cô nhắc nhở.",
+            "Biết giúp đỡ bạn bè khi gặp khó khăn.",
+            "Đạt chuẩn kiến thức kĩ năng các môn học.",
+            "Có tham gia phát biểu nhưng chưa thường xuyên.",
+            "Cần rèn thêm kĩ năng tính toán cho thành thạo hơn.",
+            "Cần chú ý viết chính tả chính xác hơn.",
+            "Cần mạnh dạn hơn trong giao tiếp.",
+            "Cần tích cực hơn trong các hoạt động tập thể."
+        ]
+    },
+    {
+        category: 'HBS',
+        gradeLevel: 3,
+        level: 'CCG',
+        templates: [
+            "Cần cố gắng nhiều hơn trong học tập các môn văn hóa.",
+            "Cần rèn luyện thêm kĩ năng đọc hiểu và tính toán.",
+            "Cần tập trung chú ý nghe giảng để hiểu bài tốt hơn.",
+            "Chữ viết còn ẩu, cần rèn viết nắn nót và giữ vở sạch.",
+            "Cần chăm chỉ làm bài tập và ôn bài ở nhà."
+        ]
+    }
+];
